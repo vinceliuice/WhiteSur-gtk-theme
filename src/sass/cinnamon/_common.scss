@@ -235,14 +235,14 @@ StScrollBar {
   StBin {
     width: 16px;
     height: 16px;
-    background-image: url("#{$asset_path}/checkbox-unchecked.svg");
+    background-image: url("#{$asset_path}/checkbox-off.svg");
   }
 
-  &:focus StBin { background-image: url("#{$asset_path}/checkbox-unchecked-focused.svg"); }
+  &:focus StBin { background-image: url("#{$asset_path}/checkbox-off.svg"); }
 
-  &:checked StBin { background-image: url("#{$asset_path}/checkbox-checked.svg"); }
+  &:checked StBin { background-image: url("#{$asset_path}/checkbox.svg"); }
 
-  &:focus:checked StBin { background-image: url("#{$asset_path}/checkbox-checked-focused.svg"); }
+  &:focus:checked StBin { background-image: url("#{$asset_path}/checkbox.svg"); }
 }
 
 //
@@ -265,14 +265,14 @@ StScrollBar {
   StBin {
     width: 16px;
     height: 16px;
-    background-image: url("#{$asset_path}/checkbox-unchecked.svg");
+    background-image: url("#{$asset_path}/radiobutton-off.svg");
   }
 
-  &:focus StBin { background-image: url("#{$asset_path}/checkbox-unchecked-focused.svg"); }
+  &:focus StBin { background-image: url("#{$asset_path}/radiobutton-off.svg"); }
 
-  &:checked StBin { background-image: url("#{$asset_path}/checkbox-checked.svg"); }
+  &:checked StBin { background-image: url("#{$asset_path}/radiobutton.svg"); }
 
-  &:focus:checked StBin { background-image: url("#{$asset_path}/checkbox-checked-focused.svg"); }
+  &:focus:checked StBin { background-image: url("#{$asset_path}/radiobutton.svg"); }
 }
 
 //
