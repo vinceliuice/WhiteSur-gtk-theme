@@ -1,28 +1,53 @@
 /* Sidebar */
-#sidebar-main,
+sidebar-main,
 #sidebar-box, #sidebar,
 .sidebar-panel[lwt-sidebar] {
 	color: var(--gnome-toolbar-color) !important;
 	background: var(--gnome-sidebar-background) !important;
 }
 
-#sidebar-main {
+sidebar-main {
 	padding: 8px 0;
 }
 
-@media (-moz-bool-pref: "sidebar.revamp") {
+@media -moz-pref("sidebar.revamp") {
 	#tabbrowser-tabbox {
 		outline: none !important;
-		box-shadow: none !important;
 	}
-	
+
+	/* Square the content area's top corners */
+	#tabbrowser-tabbox,
+	#tabbrowser-tabpanels,
+	#tabbrowser-tabpanels .browserSidebarContainer,
+	#tabbrowser-tabpanels .browserContainer {
+		--content-area-start-radius: 0 !important;
+		border-radius: 0 !important;
+	}
+
+	/* Square the sidebar box and surface */
+	#sidebar-box {
+		border-radius: 0 !important;
+	}
+
 	#sidebar {
-		border-radius: 12px !important;
-		box-shadow: var(--gnome-popover-shadow), 0 0 0 1px var(--gnome-popover-border-color) !important;
-		border: 1px solid rgba(255, 255, 255, 0.06) !important;
+		border-radius: 0 !important;
 		color: var(--gnome-toolbar-color) !important;
 		background: var(--gnome-menu-background) !important;
-		margin: 6px 6px 0 0 !important;
+		/* Fill the sidebar area edge to edge: no margin, frame or shadow */
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+
+	/* Keep only the splitter hairline: drop the extra borders and shadows */
+	#sidebar-box,
+	#tabbrowser-tabpanels .browserContainer,
+	#tabbrowser-tabpanels .browserSidebarContainer {
+		/* Clear the seam borders and the shadow they carry */
+		border: 0 !important;
+		box-shadow: none !important;
+		outline: none !important;
 	}
 }
 
@@ -53,9 +78,45 @@ fxview-search-textbox {
 	background: var(--sidebar-background-color) !important;
 }
 
+/* Collapse the splitter box to its hairline so the page starts flush */
 .sidebar-splitter {
+	width: 1px !important;
 	min-width: 1px !important;
-	background: var(--gnome-browser-before-load-background) !important;
-	border-left: 1px solid var(--gnome-sidebar-border-color) !important;
-	border-right: none !important;
+	border: 0 !important;
+	background: var(--gnome-sidebar-border-color) !important;
+}
+
+/* Widen the splitter hit box so the sidebar is easy to resize */
+#sidebar-launcher-splitter {
+	min-width: 6px !important;
+	margin-inline-start: -5px !important;
+	position: relative !important;
+	z-index: 10 !important;
+	background: transparent !important;
+	cursor: ew-resize !important;
+}
+
+/* Divider on the content edge covers the splitter seam */
+#tabbrowser-tabbox {
+	position: relative !important;
+}
+
+#tabbrowser-tabbox::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: -1px;
+	width: 1px;
+	background-color: var(--gnome-sidebar-border-color);
+	pointer-events: none;
+}
+
+/* Feed 8px through --border-radius-xlarge for the launcher */
+#sidebar-container,
+#sidebar-container > *,
+sidebar-main {
+	--border-radius-xlarge: 8px !important;
+	--button-border-radius: 8px !important;
+	/* Drop the launcher button ring */
+	--button-border: 0 !important;
 }
