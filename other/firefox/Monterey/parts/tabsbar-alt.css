@@ -54,7 +54,7 @@
 	background-image: none !important;
 }
 
-.tabbrowser-tab:not([visuallyselected="true"], [multiselected]), .tabbrowser-tab:-moz-lwtheme {
+.tabbrowser-tab:not([visuallyselected], [multiselected]), .tabbrowser-tab:-moz-lwtheme {
 	color: var(--gnome-tabbar-tab-color) !important;
 }
 
@@ -63,20 +63,20 @@
 	margin-block: 0 !important;
 }
 
-.tabbrowser-tab .tab-background:not([selected=true]) {
+.tabbrowser-tab .tab-background:not([selected]) {
 	color: var(--gnome-tabbar-tab-active-color) !important;
 }
 
-.tabbrowser-tab:not([selected=true]) .tab-background {
+.tabbrowser-tab:not([selected]) .tab-background {
 	background: var(--gnome-tabbar-tab-background) !important;
 }
 
-.tabbrowser-tab:not([selected=true]) .tab-background:-moz-window-inactive {
+.tabbrowser-tab:not([selected]) .tab-background:-moz-window-inactive {
 	background: var(--gnome-inactive-tabbar-tab-background) !important;
 }
 
 /* Tab hover */
-.tabbrowser-tab:not([selected=true]):hover > .tab-stack > .tab-background {
+.tabbrowser-tab:not([selected]):hover > .tab-stack > .tab-background {
 	background: var(--gnome-tabbar-tab-hover-background) !important;
 }
 
@@ -214,7 +214,7 @@ tab[selected]:-moz-window-inactive .tab-label {
 	background-color: transparent !important;
 }
 
-.tabbrowser-tab[selected=true] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+.tabbrowser-tab[selected] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
 	background-color: transparent !important;
 }
 
@@ -296,7 +296,7 @@ tab[selected]:-moz-window-inactive .tab-label {
 }
 
 /* Tab attention dot */
-.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected="true"]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected="true"]), #firefox-view-button[attention] {
+.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected]), #firefox-view-button[attention] {
 	background-image: radial-gradient(circle, var(--gnome-tab-attention-icon-color), var(--gnome-tab-attention-icon-color) 2px, transparent 2px) !important;
 	background-position: center bottom 3px !important;
 	background-size: 4px 4px;

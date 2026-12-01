@@ -189,7 +189,7 @@
 		padding: 0 !important;
 	}
 
-	.tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
+	.tabbrowser-tab[selected] > .tab-stack > .tab-background {
 		margin-left: 0px !important;
 		margin-right: 0px !important;
 	}
@@ -209,7 +209,7 @@
 	}
 
 	/* Tab hover */
-	.tabbrowser-tab:not([selected=true]):hover .tab-background {
+	.tabbrowser-tab:not([selected]):hover .tab-background {
 		background-color: var(--gnome-tabbar-tab-hover-background) !important;
 		background-image: linear-gradient(to bottom,
 		        var(--gnome-tabbar-tab-hover-border-color) 0,
@@ -450,7 +450,7 @@ tab[selected]:-moz-window-inactive {
 	background-color: var(--gnome-tabbar-tab-background) !important;
 }
 
-.tabbrowser-tab[selected=true] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+.tabbrowser-tab[selected] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
 	background-color: var(--gnome-tabbar-tab-active-background) !important;
 }
 
@@ -476,7 +476,7 @@ tab[selected]:-moz-window-inactive {
 }
 
 /* Tab attention dot */
-.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected="true"]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected="true"]), #firefox-view-button[attention] {
+.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected]), #firefox-view-button[attention] {
 	background-image: radial-gradient(circle, var(--gnome-tab-attention-icon-color), var(--gnome-tab-attention-icon-color) 2px, transparent 2px) !important;
 	background-position: center bottom 3px !important;
 	background-size: 4px 4px;
