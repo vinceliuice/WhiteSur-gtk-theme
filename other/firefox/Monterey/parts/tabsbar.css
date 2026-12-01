@@ -300,3 +300,59 @@ tab-group {
     overflow-clip-margin: 0;
   }
 }
+
+/* Vertical tabs: 6px radius, 11px/8px gutter, 15% selected, 10% hover */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"] {
+	--tab-border-radius: 6px !important;
+	--tab-background-color-hover: color-mix(in srgb, var(--gnome-toolbar-color) 10%, transparent) !important;
+	--tab-background-color-selected: color-mix(in srgb, var(--gnome-toolbar-color) 15%, transparent) !important;
+}
+
+#vertical-tabs .tab-background:is([selected]) {
+	background-color: var(--tab-background-color-selected) !important;
+}
+
+#vertical-tabs .tabbrowser-tab:not([selected]):hover .tab-background {
+	background-color: var(--tab-background-color-hover) !important;
+}
+
+/* Expanded list only: the icon rail drops the expanded attribute */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] {
+	/* Leave the theme border strip free so the gutter stays even */
+	margin-inline-end: 2px !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab {
+	padding-block: 0 !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tab-background {
+	border-radius: 6px !important;
+	margin-inline: 11px 8px !important;
+	margin-block: 1.5px !important;
+	border: none !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab[selected]:hover .tab-background {
+	background-color: color-mix(in srgb, var(--gnome-toolbar-color) 20%, transparent) !important;
+}
+
+/* Icon rail: native 32px pill, close button like the expanded list */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+	width: 16px !important;
+	height: 16px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 100% !important;
+	outline: none !important;
+	background-image: none !important;
+	background-color: var(--gnome-tabbar-tab-active-hover-background) !important;
+}
+
+/* Keep the new-tab row on the tab gutter (expanded only) */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] #vertical-tabs-newtab-button,
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] #tabbrowser-arrowscrollbox > #tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button {
+	margin-inline: 11px 8px !important;
+}
