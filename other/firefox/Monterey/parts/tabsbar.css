@@ -46,11 +46,11 @@
 	background-image: none !important;
 }
 
-.tabbrowser-tab:not([visuallyselected="true"], [multiselected]), .tabbrowser-tab:-moz-lwtheme {
+.tabbrowser-tab:not([visuallyselected], [multiselected]), .tabbrowser-tab:-moz-lwtheme {
 	color: var(--gnome-tabbar-tab-color) !important;
 }
 
-.tabbrowser-tab .tab-background:not([selected=true]) {
+.tabbrowser-tab .tab-background:not([selected]) {
 	color: var(--gnome-tabbar-tab-active-color) !important;
 }
 
@@ -64,16 +64,16 @@
 	margin: 0 !important;
 }
 
-.tabbrowser-tab:not([selected=true]) .tab-background {
+.tabbrowser-tab:not([selected]) .tab-background {
 	background: var(--gnome-tabbar-tab-background) !important;
 }
 
-.tabbrowser-tab:not([selected=true]) .tab-background:-moz-window-inactive {
+.tabbrowser-tab:not([selected]) .tab-background:-moz-window-inactive {
 	background: var(--gnome-inactive-tabbar-tab-background) !important;
 }
 
 /* Tab hover */
-.tabbrowser-tab:not([selected=true]):hover .tab-background {
+.tabbrowser-tab:not([selected]):hover .tab-background {
 	background: var(--gnome-tabbar-tab-hover-background) !important;
 }
 
@@ -181,7 +181,7 @@ tab[selected]:-moz-window-inactive .tab-label {
 	background-color: transparent !important;
 }
 
-.tabbrowser-tab[selected=true] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+.tabbrowser-tab[selected] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
 	background-color: transparent !important;
 }
 
@@ -207,7 +207,7 @@ tab[selected]:-moz-window-inactive .tab-label {
 }
 
 /* Tab attention dot */
-.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected="true"]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected="true"]), #firefox-view-button[attention] {
+.tabbrowser-tab:is([image], [pinned]) > .tab-stack > .tab-content[attention]:not([selected]), .tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected]), #firefox-view-button[attention] {
 	background-image: radial-gradient(circle, var(--gnome-tab-attention-icon-color), var(--gnome-tab-attention-icon-color) 2px, transparent 2px) !important;
 	background-position: center bottom 3px !important;
 	background-size: 4px 4px;
@@ -299,4 +299,60 @@ tab-group {
     padding: 0;
     overflow-clip-margin: 0;
   }
+}
+
+/* Vertical tabs: 6px radius, 11px/8px gutter, 15% selected, 10% hover */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"] {
+	--tab-border-radius: 6px !important;
+	--tab-background-color-hover: color-mix(in srgb, var(--gnome-toolbar-color) 10%, transparent) !important;
+	--tab-background-color-selected: color-mix(in srgb, var(--gnome-toolbar-color) 15%, transparent) !important;
+}
+
+#vertical-tabs .tab-background:is([selected]) {
+	background-color: var(--tab-background-color-selected) !important;
+}
+
+#vertical-tabs .tabbrowser-tab:not([selected]):hover .tab-background {
+	background-color: var(--tab-background-color-hover) !important;
+}
+
+/* Expanded list only: the icon rail drops the expanded attribute */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] {
+	/* Leave the theme border strip free so the gutter stays even */
+	margin-inline-end: 2px !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab {
+	padding-block: 0 !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tab-background {
+	border-radius: 6px !important;
+	margin-inline: 11px 8px !important;
+	margin-block: 1.5px !important;
+	border: none !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab[selected]:hover .tab-background {
+	background-color: color-mix(in srgb, var(--gnome-toolbar-color) 20%, transparent) !important;
+}
+
+/* Icon rail: native 32px pill, close button like the expanded list */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+	width: 16px !important;
+	height: 16px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 100% !important;
+	outline: none !important;
+	background-image: none !important;
+	background-color: var(--gnome-tabbar-tab-active-hover-background) !important;
+}
+
+/* Keep the new-tab row on the tab gutter (expanded only) */
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] #vertical-tabs-newtab-button,
+#vertical-tabs #tabbrowser-tabs[orient="vertical"][expanded] #tabbrowser-arrowscrollbox > #tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button {
+	margin-inline: 11px 8px !important;
 }

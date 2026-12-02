@@ -18,6 +18,12 @@
 	border-bottom: 1px solid var(--gnome-toolbar-border-color) !important;
 }
 
+/* Clear shadows along the seam */
+#tabbrowser-tabbox,
+#tabbrowser-tabbox * {
+	box-shadow: none !important;
+}
+
 #nav-bar {
 	border: none !important;
 	color: var(--gnome-toolbar-color);
