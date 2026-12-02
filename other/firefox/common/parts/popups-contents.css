@@ -135,6 +135,10 @@
 	display: none;
 }
 
+#downloadsFooterButtons > toolbarseparator {
+	display: none !important;
+}
+
 /* Customization overflow menu position */
 #customization-panel-container {
 	padding: 0 75px 25px !important;
@@ -330,5 +334,17 @@
 
 .downloadProgress[paused]::-moz-progress-bar {
   background-color: var(--download-progress-paused-color);
+}
+
+#downloadsListBox.allDownloadsListBox richlistitem[selected] .downloadProgress {
+  background-color: color-mix(in srgb, black 28%, transparent) !important;
+}
+
+#downloadsListBox.allDownloadsListBox richlistitem[selected] .downloadProgress::-moz-progress-bar {
+  background-color: currentColor !important;
+}
+
+#downloadsListBox.allDownloadsListBox richlistitem[selected] .downloadProgress[paused]::-moz-progress-bar {
+  background-color: color-mix(in srgb, currentColor 45%, transparent) !important;
 }
 

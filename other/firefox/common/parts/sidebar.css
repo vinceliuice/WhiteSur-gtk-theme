@@ -120,3 +120,177 @@ sidebar-main {
 	/* Drop the launcher button ring */
 	--button-border: 0 !important;
 }
+
+#placesView > splitter {
+	border: 0 !important;
+	min-width: 6px !important;
+	background-color: Field !important;
+	background-image: linear-gradient(
+		to right,
+		transparent 0,
+		transparent 5px,
+		var(--gnome-sidebar-border-color) 5px,
+		var(--gnome-sidebar-border-color) 6px,
+		transparent 6px,
+		transparent 100%) !important;
+}
+
+#placesToolbox {
+	border-bottom: 1px solid var(--gnome-toolbar-border-color) !important;
+}
+
+#placesToolbar {
+	align-items: center !important;
+	min-height: 40px !important;
+	padding: 2px 6px !important;
+}
+
+#placesToolbar > #searchFilter {
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-end !important;
+	align-self: center !important;
+	height: 32px !important;
+	min-height: 32px !important;
+	margin-block: 0 !important;
+	margin-inline: 6px !important;
+	padding: 0 !important;
+}
+
+#placesViewsBox > #downloadsListBox {
+	appearance: none !important;
+	border: 0 !important;
+	margin: 0 !important;
+	padding-block: 6px 0 !important;
+	background-color: Field !important;
+}
+
+/* Downloads rows: inset the highlight and round it, like every other list in
+   the theme, and drop the dotted focus ring the listbox draws on the current
+   item (it reads as stray dots over the accent fill). */
+#placesViewsBox > #downloadsListBox > richlistitem {
+	margin: 0 6px 6px !important;
+	border-radius: 6px !important;
+	outline: none !important;
+}
+
+#placesViewsBox > #downloadsListBox > richlistitem[current="true"],
+#placesViewsBox > #downloadsListBox > richlistitem[selected] {
+	outline: none !important;
+}
+
+#placesViewsBox > #downloadsListBox > richlistitem:hover:not([selected]) {
+	background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+
+/* The system "cell highlight" is near-black in dark themes; use a light tint
+   of the surface for a selected row while the list is unfocused, and the
+   accent fill only while it has focus. */
+#placesViewsBox > #downloadsListBox > richlistitem[selected] {
+	background-color: color-mix(in srgb, currentColor 12%, Field) !important;
+}
+
+#placesViewsBox > #downloadsListBox:focus > richlistitem[selected] {
+	background-color: SelectedItem !important;
+	color: SelectedItemText !important;
+}
+
+/* Folder pane: insets and row highlight match the downloads list. Padding
+   keeps the tree surface under the inset strip; the splitter's own 6px
+   provides the same visible gap on the right. */
+#placesView > #placesList {
+	margin: 0 !important;
+	padding: 6px 0 0 6px !important;
+	border: 0 !important;
+	background-color: Field !important;
+}
+
+#placesList treechildren::-moz-tree-row {
+	min-height: 32px !important;
+	border: 0 !important;
+	border-radius: 6px !important;
+}
+
+#placesList treechildren::-moz-tree-row(hover) {
+	background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+
+#placesList treechildren::-moz-tree-row(selected) {
+	background-color: color-mix(in srgb, currentColor 12%, Field) !important;
+}
+
+#placesList treechildren::-moz-tree-row(selected, focus) {
+	background-color: SelectedItem !important;
+}
+
+#placesList treechildren::-moz-tree-row(current, focus) {
+	outline: none !important;
+}
+
+#placeContent {
+	margin: 0 !important;
+	padding: 0 6px 6px !important;
+	border: 0 !important;
+	background-color: Field !important;
+	
+	background-image: linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent 31px,
+		var(--gnome-toolbar-border-color) 31px,
+		var(--gnome-toolbar-border-color) 32px,
+		transparent 32px,
+		transparent 100%) !important;
+	background-origin: border-box !important;
+	background-clip: border-box !important;
+	background-repeat: no-repeat !important;
+}
+
+#placeContent treecol,
+#placeContent .tree-columnpicker-button {
+	background-color: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	min-height: 32px !important;
+}
+
+#placeContent treecol:not(:first-child) {
+	border: 0 !important;
+	background-image: linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent 20%,
+		color-mix(in srgb, currentColor 11%, transparent) 20%,
+		color-mix(in srgb, currentColor 11%, transparent) 80%,
+		transparent 80%,
+		transparent 100%) !important;
+	background-size: 1px 100% !important;
+	background-position: left top !important;
+	background-repeat: no-repeat !important;
+}
+
+#placeContent treecol:hover {
+	background-color: color-mix(in srgb, currentColor 6%, transparent) !important;
+}
+
+#placeContent treechildren::-moz-tree-row {
+	min-height: 32px !important;
+	border: 0 !important;
+	border-radius: 6px !important;
+}
+
+#placeContent treechildren::-moz-tree-row(hover) {
+	background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+
+#placeContent treechildren::-moz-tree-row(selected) {
+	background-color: color-mix(in srgb, currentColor 12%, Field) !important;
+}
+
+#placeContent treechildren::-moz-tree-row(selected, focus) {
+	background-color: SelectedItem !important;
+}
+
+#placeContent treechildren::-moz-tree-row(current, focus) {
+	outline: none !important;
+}
