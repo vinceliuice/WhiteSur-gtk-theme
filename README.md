@@ -267,7 +267,7 @@ Usage:  `./tweaks.sh [OPTIONS...]`
 <img src="https://github.com/vinceliuice/WhiteSur-gtk-theme/blob/pictures/pictures/firefox.svg"/>
 </a> </p>
 
-#### - [Install Firefox theme](src/other/firefox)
+#### - [Install Firefox theme](other/firefox)
 Parameter: `--firefox` `-f`
 
 Example: `./tweaks.sh -f`
