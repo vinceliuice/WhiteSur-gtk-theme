@@ -309,6 +309,11 @@ toolbarspring {
 	border-radius: 5px !important;
 }
 
+/* Match the vertical inset of the combined identity box */
+#identity-box[pageproxystate="valid"].chromeUI > #identity-icon-box {
+	margin-inline-start: 1px !important;
+}
+
 #identity-icon-box.identity-box-button {
 	max-width: calc(30px + 13em) !important;
 }
