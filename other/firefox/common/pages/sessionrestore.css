@@ -1,0 +1,162 @@
+/* about:sessionrestore */
+
+@-moz-document url("about:sessionrestore") {
+  @media not (forced-colors) {
+    :root {
+      --background-color-canvas: var(--gnome-content-page-background) !important;
+      --background-color-box: var(--gnome-content-box-background) !important;
+      --text-color: var(--gnome-content-page-color) !important;
+      --color-accent-primary: var(--theme-primary-color) !important;
+      --color-accent-primary-hover: var(--theme-primary-hover-color) !important;
+      --color-accent-primary-active: var(--theme-primary-active-color) !important;
+      --color-accent-primary-selected: var(--theme-primary-color) !important;
+      --link-color: var(--theme-primary-color) !important;
+      --link-color-hover: var(--theme-primary-hover-color) !important;
+      --link-color-active: var(--theme-primary-active-color) !important;
+      --link-color-visited: var(--theme-primary-color) !important;
+      --button-border-radius: 8px !important;
+      --button-text-color-primary: #fff !important;
+      --button-text-color-primary-hover: #fff !important;
+      --button-text-color-primary-active: #fff !important;
+      --button-text-color-primary-disabled: #fff !important;
+      --text-color-accent-primary-selected: #fff !important;
+      --background-color-list-item-hover: color-mix(in srgb, currentColor 8%, transparent) !important;
+      --border-color: var(--gnome-toolbar-border-color) !important;
+      --focus-outline-color: var(--theme-primary-color) !important;
+    }
+
+    body {
+      background-color: var(--gnome-content-page-background) !important;
+      color: var(--gnome-content-page-color) !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-accent-primary: var(--theme-primary-active-color) !important;
+        --color-accent-primary-hover: var(--theme-primary-active-color) !important;
+        --color-accent-primary-active: var(--theme-primary-active-color) !important;
+        --color-accent-primary-selected: var(--theme-primary-active-color) !important;
+        --link-color: var(--theme-primary-active-color) !important;
+        --link-color-hover: var(--theme-primary-active-color) !important;
+        --link-color-active: var(--theme-primary-active-color) !important;
+        --link-color-visited: var(--theme-primary-active-color) !important;
+      }
+    }
+
+    /* Bottom action buttons: GTK button styling for the secondary one,
+       theme accent for the primary one. #tabsToggle stays a borderless link. */
+    .button-container > button {
+      appearance: none !important;
+      background-color: transparent !important;
+      background-image: var(--gnome-button-background) !important;
+      border: 1px solid var(--gnome-button-border-color) !important;
+      border-bottom-color: var(--gnome-button-border-bottom-color) !important;
+      border-radius: 8px !important;
+      box-shadow: var(--gnome-button-box-shadow) !important;
+      color: var(--gnome-toolbar-color) !important;
+    }
+
+    .button-container > button:not([disabled]):hover {
+      background-image: var(--gnome-button-hover-background) !important;
+    }
+
+    .button-container > button:not([disabled]):active {
+      background-image: var(--gnome-button-active-background) !important;
+      border-color: var(--gnome-button-active-border-color) !important;
+      border-bottom-color: var(--gnome-button-active-border-bottom-color) !important;
+      box-shadow: var(--gnome-button-active-box-shadow) !important;
+    }
+
+    .button-container > button[disabled] {
+      background-image: var(--gnome-button-disabled-background) !important;
+      border-color: var(--gnome-button-disabled-border-color) !important;
+      box-shadow: var(--gnome-button-disabled-box-shadow) !important;
+    }
+
+    .button-container > button.primary {
+      background-color: var(--theme-primary-color) !important;
+      background-image: none !important;
+      border-color: var(--theme-primary-color) !important;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.07) !important;
+      color: #fff !important;
+    }
+
+    .button-container > button.primary:not([disabled]):hover {
+      background-color: var(--theme-primary-hover-color) !important;
+      background-image: none !important;
+      border-color: var(--theme-primary-hover-color) !important;
+    }
+
+    .button-container > button.primary:not([disabled]):active {
+      background-color: var(--theme-primary-active-color) !important;
+      background-image: none !important;
+      border-color: var(--theme-primary-active-color) !important;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0) !important;
+    }
+
+    .button-container > button.primary[disabled] {
+      background-color: var(--theme-primary-color) !important;
+      background-image: none !important;
+      border-color: var(--theme-primary-color) !important;
+      box-shadow: none !important;
+      color: #fff !important;
+    }
+
+    /* Previous tabs list, matching the WhiteSur Library list treatment. */
+    #tabList {
+      background-color: var(--gnome-content-box-background) !important;
+      border: 1px solid var(--gnome-toolbar-border-color) !important;
+      border-radius: 8px !important;
+      padding: 6px !important;
+    }
+
+    #tabList treecols {
+      border-bottom: 1px solid var(--gnome-toolbar-border-color) !important;
+      border-radius: 8px 8px 0 0 !important;
+    }
+
+    #tabList treecol {
+      background-color: transparent !important;
+      color: var(--gnome-content-page-color) !important;
+      min-height: 32px !important;
+    }
+
+    #tabList treecol:hover {
+      background-color: color-mix(in srgb, currentColor 6%, transparent) !important;
+    }
+
+    #tabList treecol:not([hideheader="true"], :first-child) {
+      border-inline-start-width: 0 !important;
+      background-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 20%,
+        color-mix(in srgb, currentColor 11%, transparent) 20%,
+        color-mix(in srgb, currentColor 11%, transparent) 80%,
+        transparent 80%,
+        transparent 100%
+      ) !important;
+      background-size: 1px 100% !important;
+      background-position: left top !important;
+      background-repeat: no-repeat !important;
+    }
+
+    #tabList treechildren::-moz-tree-row {
+      min-height: 32px !important;
+      border: 0 !important;
+      border-radius: 6px !important;
+    }
+
+    #tabList treechildren::-moz-tree-row(hover) {
+      background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
+    }
+
+    #tabList treechildren::-moz-tree-row(selected) {
+      background-color: var(--theme-primary-color) !important;
+    }
+
+    #tabList treechildren::-moz-tree-row(current, focus) {
+      outline: none !important;
+    }
+  }
+}
